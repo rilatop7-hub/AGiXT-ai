@@ -1,25 +1,22 @@
-import { useState, useContext } from "react";
+import { useState } from "react";
 import {
   Typography,
-  Box,
   Paper,
   TextField,
   Button,
-  Tab,
-  Tabs
 } from "@mui/material";
 import { useRouter } from "next/router";
 import axios from "axios";
-export default function AgentPanel () {
+export default function AgentChat () {
   const [chatHistory, setChatHistory] = useState([]);
   const [message, setMessage] = useState("");
     const agentName = useRouter().query.agent;
 
   const MessageAgent = async (message) => {
-    const response = await axios.post(`${process.env.API_URI ?? 'http://localhost:5000'}/api/instruct/${agentName}`, {prompt: message}).data.response;
+    const response = await axios.post(`${process.env.API_URI ?? 'http://localhost:5000'}/api/chat/${agentName}`, {prompt: message}).data.response;
 
-    setChatHistory((prevChatHistory) => [
-      ...prevChatHistory,
+    setChatHistory((old) => [
+      ...old,
       `You: ${message}`,
       `Agent: ${response}`,
     ]);
@@ -34,7 +31,7 @@ export default function AgentPanel () {
 
   const handleSendMessage = async () => {
     await MessageAgent(message);
-    setInstruction("");
+    setMessage("");
   };
 
   return (
