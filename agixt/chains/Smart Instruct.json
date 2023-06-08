@@ -1,0 +1,40 @@
+{
+    "chain_name": "Smart Instruct",
+    "steps": [
+        {
+            "step": 1,
+            "agent_name": "gpt4free",
+            "prompt_type": "Command",
+            "prompt": {
+                "command_name": "prompt_agent",
+                "user_input": "{user_input}",
+                "prompt_name": "SmartInstruct-StepByStep",
+                "prompt_args": {},
+                "websearch": true,
+                "websearch_depth": 3,
+                "context_results": 5,
+                "shots": 3
+            }
+        },
+        {
+            "step": 2,
+            "agent_name": "gpt4free",
+            "prompt_type": "Prompt",
+            "prompt": {
+                "prompt_name": "SmartInstruct-Researcher",
+                "shots": "3",
+                "user_input": "{user_input}"
+            }
+        },
+        {
+            "step": 3,
+            "agent_name": "gpt4free",
+            "prompt_type": "Prompt",
+            "prompt": {
+                "prompt_name": "SmartInstruct-Resolver",
+                "shots": "3",
+                "task": "{STEP2}"
+            }
+        }
+    ]
+}
