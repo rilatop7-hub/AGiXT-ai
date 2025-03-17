@@ -56,14 +56,11 @@ class GitHubSSO:
             )
         try:
             data = response.json()
-            email_response = requests.get(
-                "https://api.github.com/user/emails",
-                headers={"Authorization": f"Bearer {self.access_token}"},
+            response = requests.get(
+                "https://api.github.com/user",
+                headers={"Authorization": f"token {self.access_token}"},
             )
-            email_data = email_response.json()
-            primary_email = next(
-                email["email"] for email in email_data if email["primary"]
-            )
+            primary_email = response.json()["login"]
             return {
                 "email": primary_email,
                 "first_name": (
@@ -82,7 +79,7 @@ class GitHubSSO:
 
 def github_sso(code, redirect_uri=None) -> GitHubSSO:
     if not redirect_uri:
-        redirect_uri = getenv("MAGIC_LINK_URL")
+        redirect_uri = getenv("APP_URI")
     code = (
         str(code)
         .replace("%2F", "/")
